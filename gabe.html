@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scary Raccoon · GitHub‑style</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --green: #238636;
+      --blue: #1f6feb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* TOP BAR */
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      margin-left: 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: #21262d;
+    }
+
+    /* LAYOUT */
+    .container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 50px);
+    }
+
+    /* SIDEBAR */
+    aside {
+      border-right: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    aside h2 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    aside a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    aside a.active,
+    aside a:hover {
+      background: #21262d;
+    }
+
+    /* CONTENT */
+    main {
+      padding: 30px;
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    .repo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .repo-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      background: var(--green);
+      border: 1px solid rgba(240,246,252,0.1);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .muted { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐙 Scary Raccoon</div>
+  <nav>
+    <button class="active" onclick="openTab('readme', this)">Code</button>
+    <button onclick="openTab('screenshots', this)">Screenshots</button>
+    <button onclick="openTab('download', this)">Releases</button>
+  </nav>
+</header>
+
+<div class="container">
+  <aside>
+    <h2>Repository</h2>
+    <a class="active" href="#" onclick="openTab('readme', document.querySelector('nav button:nth-child(1)'))">README</a>
+    <a href="#" onclick="openTab('screenshots', document.querySelector('nav button:nth-child(2)'))">Images</a>
+    <a href="#" onclick="openTab('download', document.querySelector('nav button:nth-child(3)'))">Releases</a>
+  </aside>
+
+  <main>
+    <div id="readme" class="tab active">
+      <div class="repo-header">
+        <div class="repo-title">best-tag-owner / <strong>scary-raccoon</strong></div>
+        <button class="btn">⭐ Star</button>
+      </div>
+
+      <div class="panel">
+        <h3>README.md</h3>
+        <p class="muted">Scary Raccoon is a kid‑friendly Unity game with light spooky elements and exploration‑based gameplay.</p>
+        <ul>
+          <li>No violence</li>
+          <li>No gore</li>
+          <li>Safe for kids</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="screenshots" class="tab">
+      <div class="panel">
+        <h3>Screenshots</h3>
+        <p class="muted">Gameplay previews from Scary Raccoon</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;">
+          <img src="https://i.imgur.com/nyyEBoQ.png" alt="Scary Raccoon Screenshot" style="width:100%;border-radius:6px;border:1px solid #30363d;">
+        </div>
+      </div>
+    </div>
+
+    <div id="download" class="tab"> class="tab">
+      <div class="panel">
+        <h3>Releases</h3>
+        <p class="muted">The game is hosted on itch.io. Click the button below to open it in a new tab.</p>
+        <a class="btn" target="_blank" href="https://best-tag-owner.itch.io/scaryracoon">Open on itch.io</a>
+        <p class="muted" style="margin-top:10px; font-size:0.8rem;">If the page does not load inside other sites, this is normal for itch.io.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  © 2026 Scary Raccoon · GitHub‑style UI
+</footer>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('aside a').forEach(a => a.classList.remove('active'));
+  }
+</script>
+
+</body>
+</html>
